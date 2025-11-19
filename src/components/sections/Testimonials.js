@@ -71,29 +71,29 @@ export default function Testimonials() {
   const containerRef = useRef(null);
   const progressRef = useRef(null);
   const progressTimerRef = useRef(null);
-  
+
   // Auto-rotate testimonials
   useEffect(() => {
     let interval;
-    
+
     if (isPlaying) {
       // Reset and start progress bar animation
       if (progressRef.current) {
         progressRef.current.style.transition = 'none';
         progressRef.current.style.width = '0%';
-        
+
         // Force reflow
         void progressRef.current.offsetWidth;
-        
+
         progressRef.current.style.transition = 'width 5000ms linear';
         progressRef.current.style.width = '100%';
       }
-      
+
       interval = setInterval(() => {
         setActiveIndex((current) => (current + 1) % testimonials.length);
       }, 5000);
     }
-    
+
     return () => {
       clearInterval(interval);
       if (progressTimerRef.current) {
@@ -101,44 +101,44 @@ export default function Testimonials() {
       }
     };
   }, [isPlaying]);
-  
+
   const handleDotClick = (index) => {
     setActiveIndex(index);
     // Reset progress bar
     if (progressRef.current && isPlaying) {
       progressRef.current.style.transition = 'none';
       progressRef.current.style.width = '0%';
-      
+
       // Force reflow
       void progressRef.current.offsetWidth;
-      
+
       progressRef.current.style.transition = 'width 5000ms linear';
       progressRef.current.style.width = '100%';
     }
   };
-  
+
   const handlePrevClick = () => {
     setActiveIndex((current) => (current - 1 + testimonials.length) % testimonials.length);
     resetProgressBar();
   };
-  
+
   const handleNextClick = () => {
     setActiveIndex((current) => (current + 1) % testimonials.length);
     resetProgressBar();
   };
-  
+
   const togglePlayPause = () => {
     setIsPlaying(!isPlaying);
   };
-  
+
   const resetProgressBar = () => {
     if (progressRef.current && isPlaying) {
       progressRef.current.style.transition = 'none';
       progressRef.current.style.width = '0%';
-      
+
       // Force reflow
       void progressRef.current.offsetWidth;
-      
+
       progressRef.current.style.transition = 'width 5000ms linear';
       progressRef.current.style.width = '100%';
     }
@@ -155,7 +155,7 @@ export default function Testimonials() {
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-600 rounded-full filter blur-3xl opacity-20"></div>
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-400 rounded-full filter blur-3xl opacity-20"></div>
       </div>
-      
+
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <span className="inline-block py-1 px-3 bg-indigo-700 rounded-full text-sm font-medium text-white tracking-wider mb-3">TRAVELER STORIES</span>
@@ -165,7 +165,7 @@ export default function Testimonials() {
           </p>
           <div className="w-24 h-1 bg-indigo-400 mx-auto mt-6"></div>
         </div>
-        
+
         <div className="relative max-w-4xl mx-auto perspective-1000" ref={containerRef}>
           {/* Testimonial Carousel */}
           <div className="relative min-h-[400px] md:min-h-[300px]">
@@ -182,12 +182,12 @@ export default function Testimonials() {
                   {/* Decorative elements */}
                   <div className="absolute -top-12 -right-12 w-24 h-24 bg-indigo-500 rounded-full opacity-20 blur-lg"></div>
                   <div className="absolute -bottom-12 -left-12 w-24 h-24 bg-blue-400 rounded-full opacity-20 blur-lg"></div>
-                  
+
                   {/* Destination tag */}
                   <div className="absolute top-4 right-4 bg-indigo-600 px-3 py-1 rounded-full text-xs font-semibold text-white">
                     {testimonials[activeIndex].destination}
                   </div>
-                  
+
                   {/* Content */}
                   <div className="flex flex-col md:flex-row items-center mb-6">
                     <div className="relative w-24 h-24 rounded-full overflow-hidden mb-4 md:mb-0 md:mr-6 border-2 border-indigo-400 shadow-lg">
@@ -198,7 +198,7 @@ export default function Testimonials() {
                         className="object-cover"
                       />
                     </div>
-                    
+
                     <div>
                       <h3 className="text-2xl font-bold text-white">{testimonials[activeIndex].name}</h3>
                       <p className="text-blue-200 flex items-center">
@@ -222,7 +222,7 @@ export default function Testimonials() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="relative">
                     {/* Quotation mark */}
                     <svg
@@ -233,11 +233,11 @@ export default function Testimonials() {
                     >
                       <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z" />
                     </svg>
-                    
+
                     <p className="text-xl text-blue-100 italic leading-relaxed pl-6">
                       "{testimonials[activeIndex].text}"
                     </p>
-                    
+
                     {/* Highlight tag */}
                     <div className="mt-6 inline-flex items-center px-3 py-1 bg-indigo-700/50 rounded-full">
                       <svg className="w-4 h-4 mr-1 text-indigo-300" fill="currentColor" viewBox="0 0 20 20">
@@ -253,15 +253,15 @@ export default function Testimonials() {
               </motion.div>
             </AnimatePresence>
           </div>
-          
+
           {/* Progress bar */}
           <div className="h-1 bg-indigo-800/50 w-full mt-8 rounded-full overflow-hidden">
-            <div 
-              ref={progressRef} 
+            <div
+              ref={progressRef}
               className="h-full bg-gradient-to-r from-indigo-400 to-blue-400 w-0"
             ></div>
           </div>
-          
+
           {/* Controls */}
           <div className="flex items-center justify-between mt-4">
             <div className="flex space-x-2">
@@ -274,7 +274,7 @@ export default function Testimonials() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
-              
+
               <button
                 onClick={togglePlayPause}
                 className="rounded-full w-10 h-10 flex items-center justify-center bg-indigo-700 hover:bg-indigo-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-indigo-900"
@@ -291,7 +291,7 @@ export default function Testimonials() {
                   </svg>
                 )}
               </button>
-              
+
               <button
                 onClick={handleNextClick}
                 className="rounded-full w-10 h-10 flex items-center justify-center bg-indigo-700 hover:bg-indigo-600 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-indigo-900"
@@ -302,34 +302,36 @@ export default function Testimonials() {
                 </svg>
               </button>
             </div>
-            
+
             {/* Dots Navigation */}
             <div className="flex space-x-2">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => handleDotClick(index)}
-                  className={`w-2.5 h-2.5 rounded-full focus:outline-none transition-all duration-300 ${
-                    index === activeIndex 
-                      ? 'bg-white w-6' 
-                      : 'bg-indigo-400/50 hover:bg-indigo-400'
-                  }`}
+                  className={`w-2.5 h-2.5 rounded-full focus:outline-none transition-all duration-300 ${index === activeIndex
+                    ? 'bg-white w-6'
+                    : 'bg-indigo-400/50 hover:bg-indigo-400'
+                    }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />
               ))}
             </div>
           </div>
         </div>
-        
+
         {/* Call to action */}
         <div className="text-center mt-16">
           <p className="text-gray-500 mb-4">Ready to create your own travel story?</p>
-          <a href="#contact" className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-indigo-900 bg-white hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-indigo-900 focus:ring-white shadow-md transition-all duration-300">
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-indigo-900 bg-white hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-indigo-900 focus:ring-white shadow-md transition-all duration-300 mx-auto"
+          >
             Start Your Journey
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
-          </a>
+          </button>
         </div>
       </div>
     </section>

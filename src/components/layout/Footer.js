@@ -4,29 +4,30 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white pt-16 pb-8">
+    <footer className="bg-gray-900 text-white pt-12 pb-6">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Logo and About */}
-          <div>
-            <Link href="/" className="inline-block mb-6">
+          <div className="md:col-span-1">
+            <Link href="/" className="inline-block mb-4">
               <div className="flex items-center">
-                <div className="relative h-10 w-10 mr-2">
+                <div className="relative h-16 w-16 mr-3">
                   <Image
-                    src="/images/logo.png"
-                    alt="Wanderlust Travels Logo"
+                    src="/Rizz Travel Logo.png"
+                    alt="Rizz Travels Logo"
                     fill
                     className="object-contain"
+                    priority={true}
                   />
                 </div>
-                <span className="text-xl font-bold">Wanderlust Travels</span>
+                <span className="text-xl font-bold">Rizz Tours & Travels</span>
               </div>
             </Link>
-            <p className="text-gray-400 mb-6">
-              Creating unforgettable travel experiences since 2005. 
-              Let us help you discover the world's most amazing destinations.
+            <p className="text-gray-400 mb-4 leading-relaxed">
+              Crafting unforgettable journeys since 2007. Your adventure of a lifetime starts with us.<br />
+              For over 15 years, we've been curating memories, not just itineraries. Your story awaits.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex space-x-3">
               <a href="#" className="text-gray-400 hover:text-white transition duration-300">
                 <span className="sr-only">Facebook</span>
                 <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -54,37 +55,12 @@ export default function Footer() {
             </div>
           </div>
           
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link href="/packages" className="text-gray-400 hover:text-white transition duration-300">Travel Packages</Link>
-              </li>
-              <li>
-                <Link href="/#taxi-services" className="text-gray-400 hover:text-white transition duration-300">Taxi Services</Link>
-              </li>
-              <li>
-                <Link href="/#about" className="text-gray-400 hover:text-white transition duration-300">About Us</Link>
-              </li>
-              <li>
-                <Link href="/#testimonials" className="text-gray-400 hover:text-white transition duration-300">Testimonials</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-gray-400 hover:text-white transition duration-300">Contact</Link>
-              </li>
-              <li>
-                <Link href="/blog" className="text-gray-400 hover:text-white transition duration-300">Travel Blog</Link>
-              </li>
-            </ul>
-          </div>
-          
           {/* Contact Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-6">Contact Information</h3>
-            <ul className="space-y-4">
+            <h3 className="text-lg font-semibold mb-4">Contact Information</h3>
+            <ul className="space-y-3">
               <li className="flex items-start">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-500 mr-3 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -94,19 +70,19 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 <span className="text-gray-400">+1 (555) 123-4567</span>
               </li>
               <li className="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span className="text-gray-400">info@wanderlust-travels.com</span>
+                <span className="text-gray-400">info@rizz-travels.com</span>
               </li>
               <li className="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span className="text-gray-400">Mon-Fri: 9am - 6pm</span>
@@ -116,11 +92,11 @@ export default function Footer() {
           
           {/* Newsletter */}
           <div>
-            <h3 className="text-lg font-semibold mb-6">Newsletter</h3>
-            <p className="text-gray-400 mb-4">
+            <h3 className="text-lg font-semibold mb-4">Newsletter</h3>
+            <p className="text-gray-400 mb-3 leading-relaxed">
               Subscribe to our newsletter for travel tips, new destinations, and special offers.
             </p>
-            <form className="flex mb-4">
+            <form className="flex mb-3">
               <input
                 type="email"
                 placeholder="Your email address"
@@ -129,23 +105,23 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-md transition duration-300"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-md transition duration-300 whitespace-nowrap"
               >
                 Subscribe
               </button>
             </form>
-            <p className="text-sm text-gray-500">
+            <p className="text-gray-500 text-sm leading-relaxed">
               By subscribing, you agree to our Privacy Policy and consent to receive updates.
             </p>
           </div>
         </div>
         
-        <div className="border-t border-gray-800 pt-8">
+        <div className="border-t border-gray-800 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm">
-              &copy; {new Date().getFullYear()} Wanderlust Travels. All rights reserved.
+              &copy; {new Date().getFullYear()} Rizz Tours & Travels. All rights reserved.
             </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
+            <div className="flex space-x-4 mt-3 md:mt-0">
               <Link href="/privacy-policy" className="text-gray-400 hover:text-white text-sm transition duration-300">
                 Privacy Policy
               </Link>
